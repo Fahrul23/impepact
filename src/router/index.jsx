@@ -1,0 +1,29 @@
+import { Routes, Route, Navigate } from 'react-router-dom'
+import LoginPage from '@/pages/LoginPage/LoginPage'
+import HomePage from '@/pages/HomePage/HomePage'
+import AdminPage from '@/pages/admin/AdminPage'
+import CustomPackagingPage from '@/pages/CustomPackagingPage/CustomPackagingPage'
+import CustomOrderPage from '@/pages/CustomOrderPage/CustomOrderPage'
+
+const AppRouter = () => {
+  return (
+    <Routes>
+      {/* Redirect root ke home (bypass login) */}
+      <Route path="/" element={<Navigate to="/home" replace />} />
+
+      {/* Public Routes */}
+      <Route path="/login" element={<LoginPage />} />
+
+      {/* Protected Routes - Temporarily bypassed */}
+      <Route path="/home" element={<HomePage />} />
+      <Route path="/custom-packaging" element={<CustomPackagingPage />} />
+      <Route path="/custom-order/:boxType" element={<CustomOrderPage />} />
+      <Route path="/admin" element={<AdminPage />} />
+
+      {/* 404 Fallback */}
+      <Route path="*" element={<Navigate to="/home" replace />} />
+    </Routes>
+  )
+}
+
+export default AppRouter
